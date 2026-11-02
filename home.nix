@@ -17,6 +17,7 @@
     packages = with pkgs; [
       cowsay
       easyeffects
+      mpv
       rofi
       helix
       tmux
