@@ -23,6 +23,7 @@
       tmux
       kdePackages.dolphin
       jdk21
+      cargo
       grim
       slurp
       pineconemc
