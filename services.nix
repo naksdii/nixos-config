@@ -40,6 +40,7 @@
 
   programs = {
     xwayland.enable = true;
+    nix-ld.enable = true;
     niri.enable = true;
     fuse.userAllowOther = true;
     ydotool.enable = true;
