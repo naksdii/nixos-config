@@ -1,6 +1,6 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
+  environment={systemPackages = with pkgs; [
 # GTK
     gtk3
     glib
@@ -81,7 +81,7 @@
     gnumake
     ydotool
     nixfmt
-  ];
+  ];variables.NIX_LD_LIBRARY_PATH="/run/current-system/sw/share/nix-ld/lib";};
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     noto-fonts
