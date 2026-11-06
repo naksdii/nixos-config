@@ -34,6 +34,12 @@
     vesktop
     nautilus
     gcc
+    xorg.libxcb
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXi
+    xorg.libXrandr
+    libxkbcommon
     gnumake
     ydotool
     nixfmt
