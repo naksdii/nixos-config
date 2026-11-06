@@ -23,8 +23,8 @@
     libxkbcommon
     libGL
     mesa
-    godot-mono
-    dotnet-sdk
+    dbus
+    dbus.dev
     niri
     kitty
     zsh
