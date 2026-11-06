@@ -1,6 +1,44 @@
 { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
+# GTK
+    gtk3
+    glib
+    gobject-introspection
+
+    # Teclado
+    libxkbcommon
+
+    # X11
+    libxcb
+    xorg.libX11
+    xorg.libXext
+    xorg.libXrender
+    xorg.libXi
+    xorg.libXfixes
+    xorg.libXrandr
+    xorg.libXcursor
+
+    # Fontes
+    freetype
+    fontconfig
+
+    # Gráficos
+    libGL
+    mesa
+
+    # Áudio
+    alsa-lib
+    libpulseaudio
+
+    # Dependências gerais
+    stdenv.cc.cc.lib
+    zlib
+    openssl
+    dbus
+    cairo
+    pango
+    gdk-pixbuf
     git
     curl
     btop
