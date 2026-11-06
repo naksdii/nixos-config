@@ -9,6 +9,20 @@
     helix
     vscode
     vivaldi
+    rustc
+    cargo
+    git
+    cmake
+    pkg-config
+
+    dbus
+    glib
+    atk
+    gtk3
+    wayland
+    libxkbcommon
+    libGL
+    mesa
     godot-mono
     dotnet-sdk
     niri
