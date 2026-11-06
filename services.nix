@@ -40,8 +40,48 @@
 
   programs = {
     xwayland.enable = true;
-    nix-ld.enable = true;
-    niri.enable = true;
+    nix-ld={enable = true;
+libraries = with pkgs; [
+    # GTK
+    gtk3
+    glib
+    atk
+    pango
+    cairo
+    gdk-pixbuf
+
+    # Gráficos
+    libGL
+    libGLU
+    mesa
+
+    # Sistema
+    stdenv.cc.cc.lib
+    zlib
+    openssl
+    curl
+
+    # X11
+    libX11
+    libXext
+    libXrender
+    libXrandr
+    libXcursor
+    libXi
+    libXfixes
+    libxcb
+
+    # Áudio
+    alsa-lib
+    libpulseaudio
+
+    # Outros
+    dbus
+    fontconfig
+    freetype
+  ];
+}
+;    niri.enable = true;
     fuse.userAllowOther = true;
     ydotool.enable = true;
     zsh = {
