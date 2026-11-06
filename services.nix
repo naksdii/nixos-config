@@ -45,43 +45,44 @@ libraries = with pkgs; [
     # GTK
     gtk3
     glib
-    atk
-    pango
-    cairo
-    gdk-pixbuf
+    gobject-introspection
+
+    # Teclado
+    libxkbcommon
+
+    # X11
+    libxcb
+    xorg.libX11
+    xorg.libXext
+    xorg.libXrender
+    xorg.libXi
+    xorg.libXfixes
+    xorg.libXrandr
+    xorg.libXcursor
+
+    # Fontes
+    freetype
+    fontconfig
 
     # Gráficos
     libGL
-    libGLU
     mesa
-
-    # Sistema
-    stdenv.cc.cc.lib
-    zlib
-    openssl
-    curl
-
-    # X11
-    libX11
-    libXext
-    libXrender
-    libXrandr
-    libXcursor
-    libXi
-    libXfixes
-    libxcb
 
     # Áudio
     alsa-lib
     libpulseaudio
 
-    # Outros
+    # Dependências gerais
+    stdenv.cc.cc.lib
+    zlib
+    openssl
     dbus
-    fontconfig
-    freetype
+    cairo
+    pango
+    gdk-pixbuf
   ];
-}
-;    niri.enable = true;
+};
+    niri.enable = true;
     fuse.userAllowOther = true;
     ydotool.enable = true;
     zsh = {
