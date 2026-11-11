@@ -9,14 +9,12 @@
     ];
     config = {
       common.default = [
-        "gnome"
-        "gtk"
+        "gnome" "gtk"
       ];
 
       niri = {
         default = [
-          "gnome"
-          "gtk"
+          "gnome" "gtk"
         ];
         "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
       };
