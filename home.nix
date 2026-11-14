@@ -43,6 +43,8 @@ in
       rustfmt
       black
       shfmt
+      clang-tools
+      prettier
     ];
   };
   programs = {
@@ -163,33 +165,57 @@ in
             name = "cpp";
             language-servers = [ "clangd" ];
             auto-format = true;
-          }
-
-          {
-            name = "rust";
-            language-servers = [ "rust-analyzer" ];
-            auto-format = true;
-            formatter.command = "${lib.getExe pkgs.rustfmt}";
+            formatter.command = "${lib.getExe' pkgs.clang-tools "clang-format"}";
           }
 
           {
             name = "javascript";
             language-servers = [ "typescript-language-server" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.prettier}";
+            formatter.args = [
+              "--parser"
+              "babel"
+            ];
           }
 
           {
             name = "typescript";
             language-servers = [ "typescript-language-server" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.prettier}";
+            formatter.args = [
+              "--parser"
+              "typescript"
+            ];
           }
 
           {
             name = "tsx";
             language-servers = [ "typescript-language-server" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.prettier}";
+            formatter.args = [
+              "--parser"
+              "typescript"
+            ];
           }
 
           {
             name = "jsx";
             language-servers = [ "typescript-language-server" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.prettier}";
+            formatter.args = [
+              "--parser"
+              "babel"
+            ];
+          }
+          {
+            name = "rust";
+            language-servers = [ "rust-analyzer" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.rustfmt}";
           }
 
           {
