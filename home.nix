@@ -79,10 +79,11 @@ in
             display-signature-help-docs = true;
           };
 
-          completion = {
-            trigger-len = 1;
-            auto-info = true;
-          };
+          completion-trigger-len = 1;
+          auto-completion = true;
+          auto-info = true;
+          completion-timeout = 250;
+          preview-completion-insert = true;
 
           inline-diagnostics = {
             cursor-line = "warning";
