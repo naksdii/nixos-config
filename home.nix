@@ -30,6 +30,7 @@ in
       cargo
       grim
       slurp
+      obsidian
       pineconemc
       clang-tools
       rust-analyzer
