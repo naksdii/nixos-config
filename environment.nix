@@ -12,13 +12,6 @@
 
       # X11
       libxcb
-      xorg.libX11
-      xorg.libXext
-      xorg.libXrender
-      xorg.libXi
-      xorg.libXfixes
-      xorg.libXrandr
-      xorg.libXcursor
 
       # Fontes
       freetype
@@ -73,11 +66,6 @@
       vesktop
       nautilus
       gcc
-      xorg.libxcb
-      xorg.libX11
-      xorg.libXcursor
-      xorg.libXi
-      xorg.libXrandr
       libxkbcommon
       gnumake
       ydotool
