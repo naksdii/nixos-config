@@ -1,87 +1,90 @@
 { pkgs, ... }:
 {
-  environment={systemPackages = with pkgs; [
-# GTK
-    gtk3
-    glib
-    gobject-introspection
+  environment = {
+    systemPackages = with pkgs; [
+      # GTK
+      gtk3
+      glib
+      gobject-introspection
 
-    # Teclado
-    libxkbcommon
+      # Teclado
+      libxkbcommon
 
-    # X11
-    libxcb
-    xorg.libX11
-    xorg.libXext
-    xorg.libXrender
-    xorg.libXi
-    xorg.libXfixes
-    xorg.libXrandr
-    xorg.libXcursor
+      # X11
+      libxcb
+      xorg.libX11
+      xorg.libXext
+      xorg.libXrender
+      xorg.libXi
+      xorg.libXfixes
+      xorg.libXrandr
+      xorg.libXcursor
 
-    # Fontes
-    freetype
-    fontconfig
+      # Fontes
+      freetype
+      fontconfig
 
-    # Gráficos
-    libGL
-    mesa
+      # Gráficos
+      libGL
+      mesa
 
-    # Áudio
-    alsa-lib
-    libpulseaudio
+      # Áudio
+      alsa-lib
+      libpulseaudio
 
-    # Dependências gerais
-    stdenv.cc.cc.lib
-    zlib
-    openssl
-    dbus
-    cairo
-    pango
-    gdk-pixbuf
-    git
-    curl
-    btop
-    fastfetch
-    hyfetch
-    helix
-    vscode
-    vivaldi
-    rustc
-    cargo
-    git
-    cmake
-    pkg-config
+      # Dependências gerais
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      dbus
+      cairo
+      pango
+      gdk-pixbuf
+      git
+      curl
+      btop
+      fastfetch
+      hyfetch
+      helix
+      vscode
+      vivaldi
+      rustc
+      cargo
+      git
+      cmake
+      pkg-config
 
-    dbus
-    glib
-    atk
-    gtk3
-    wayland
-    libxkbcommon
-    libGL
-    mesa
-    dbus
-    dbus.dev
-    niri
-    kitty
-    zsh
-    noctalia
-    xwayland
-    xwayland-satellite
-    vesktop
-    nautilus
-    gcc
-    xorg.libxcb
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXi
-    xorg.libXrandr
-    libxkbcommon
-    gnumake
-    ydotool
-    nixfmt
-  ];variables.NIX_LD_LIBRARY_PATH="/run/current-system/sw/share/nix-ld/lib";};
+      dbus
+      glib
+      atk
+      gtk3
+      wayland
+      libxkbcommon
+      libGL
+      mesa
+      dbus
+      dbus.dev
+      niri
+      kitty
+      zsh
+      noctalia
+      xwayland
+      xwayland-satellite
+      vesktop
+      nautilus
+      gcc
+      xorg.libxcb
+      xorg.libX11
+      xorg.libXcursor
+      xorg.libXi
+      xorg.libXrandr
+      libxkbcommon
+      gnumake
+      ydotool
+      nixfmt
+    ];
+    variables.NIX_LD_LIBRARY_PATH = "/run/current-system/sw/share/nix-ld/lib";
+  };
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     noto-fonts

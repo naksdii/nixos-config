@@ -1,23 +1,15 @@
 {
   inputs = {
-    nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-    };
-    pineconemc = {
-      url = "github:naksdii/PineconeMC";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    grub-theme = {
-      url = "github:naksdii/grub-theme";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    home-manager.url = "github:nix-community/home-manager";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    pineconemc.url = "github:naksdii/PineconeMC";
+    pineconemc.inputs.nixpkgs.follows = "nixpkgs";
+    grub-theme.url = "github:naksdii/grub-theme";
+    grub-theme.inputs.nixpkgs.follows = "nixpkgs";
+    nix-snapd.url = "github:nix-community/nix-snapd";
+    nix-snapd.inputs.nixpkgs.follows = "nixpkgs";
   };
   outputs =
     {
@@ -27,6 +19,7 @@
       spicetify-nix,
       pineconemc,
       grub-theme,
+      nix-snapd,
       ...
     }@inputs:
     {
@@ -38,6 +31,7 @@
             ./environment.nix
             ./hardware-configuration.nix
             ./services.nix
+            nix-snapd.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager = {

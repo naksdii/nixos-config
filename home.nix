@@ -5,9 +5,12 @@
   self,
   ...
 }:
+let
+  spicetify = inputs.spicetify-nix;
+in
 {
   imports = [
-    inputs.spicetify-nix.homeManagerModules.default
+    spicetify.homeManagerModules.default
   ];
 
   home = {
@@ -33,7 +36,7 @@
     home-manager.enable = true;
     spicetify =
       let
-        spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+        spicePkgs = spicetify.legacyPackages.${pkgs.stdenv.hostPlatform.system};
       in
       {
         enable = true;

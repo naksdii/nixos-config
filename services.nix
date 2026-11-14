@@ -9,14 +9,16 @@
     ];
     config = {
       common.default = [
-        "gnome" "gtk"
+        "gnome"
+        "gtk"
       ];
 
       niri = {
         default = [
-          "gnome" "gtk"
+          "gnome"
+          "gtk"
         ];
-              "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
 
       };
     };
@@ -39,50 +41,11 @@
 
   programs = {
     xwayland.enable = true;
-    nix-ld={enable = true;
-libraries = with pkgs; [
-    # GTK
-    gtk3
-    glib
-    gobject-introspection
+    nix-ld = {
+      enable = true;
 
-    # Teclado
-    libxkbcommon
-
-    # X11
-    libxcb
-    xorg.libX11
-    xorg.libXext
-    xorg.libXrender
-    xorg.libXi
-    xorg.libXfixes
-    xorg.libXrandr
-    xorg.libXcursor
-
-    # Fontes
-    freetype
-    fontconfig
-
-    # Gráficos
-    libGL
-    mesa
-
-    # Áudio
-    alsa-lib
-    libpulseaudio
-
-    # Dependências gerais
-    stdenv.cc.cc.lib
-    zlib
-    openssl
-    dbus
-    cairo
-    pango
-    gdk-pixbuf
-  ];
-};
+    };
     niri.enable = true;
-    fuse.userAllowOther = true;
     ydotool.enable = true;
     zsh = {
       enable = true;
@@ -109,6 +72,8 @@ libraries = with pkgs; [
   };
 
   services = {
+    snap.enable = true;
+
     pipewire = {
       enable = true;
       alsa = {
