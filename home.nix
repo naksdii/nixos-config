@@ -52,7 +52,7 @@ in
       enable = true;
 
       settings = {
-        theme = "autumn_night_transparent";
+        theme = "earl_grey";
 
         editor = {
           line-number = "relative";
