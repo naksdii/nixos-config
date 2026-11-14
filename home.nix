@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   inputs,
   self,
   ...
@@ -30,10 +31,195 @@ in
       grim
       slurp
       pineconemc
+      clang-tools
+      rust-analyzer
+      typescript-language-server
+      nodejs
+      pyright
+      bash-language-server
+      nixd
+      nixfmt
+      clang
+      rustfmt
+      black
+      shfmt
     ];
   };
   programs = {
     home-manager.enable = true;
+
+    helix = {
+      enable = true;
+
+      settings = {
+        theme = "autumn_night_transparent";
+
+        editor = {
+          line-number = "relative";
+          mouse = true;
+          auto-save = true;
+          bufferline = "multiple";
+          true-color = true;
+
+          cursor-shape = {
+            normal = "block";
+            insert = "bar";
+            select = "underline";
+          };
+
+          indent-guides = {
+            render = true;
+            character = "│";
+          };
+
+          lsp = {
+            display-messages = true;
+            display-inlay-hints = true;
+            auto-signature-help = true;
+            display-signature-help-docs = true;
+          };
+
+          completion = {
+            trigger-len = 1;
+            auto-info = true;
+          };
+
+          inline-diagnostics = {
+            cursor-line = "warning";
+            other-lines = "error";
+          };
+        };
+      };
+
+      themes = {
+        autumn_night_transparent = {
+          inherits = "autumn_night";
+          "ui.background" = { };
+        };
+      };
+
+      languages = {
+        language-server = {
+          clangd = {
+            command = "${lib.getExe' pkgs.clang-tools "clangd"}";
+            args = [ "--background-index" ];
+          };
+
+          rust-analyzer = {
+            command = "${lib.getExe pkgs.rust-analyzer}";
+            config = {
+              check.command = "clippy";
+              cargo.allFeatures = true;
+              procMacro.enable = true;
+            };
+          };
+
+          typescript-language-server = {
+            command = "${lib.getExe pkgs.typescript-language-server}";
+            args = [ "--stdio" ];
+          };
+
+          pyright = {
+            command = "${lib.getExe' pkgs.pyright "pyright-langserver"}";
+            args = [ "--stdio" ];
+          };
+
+          bash-language-server = {
+            command = "${lib.getExe pkgs.bash-language-server}";
+            args = [ "start" ];
+          };
+
+          nixd = {
+            command = "${lib.getExe pkgs.nixd}";
+            args = [ "--semantic-tokens=true" ];
+
+            config.nixd =
+              let
+                nixosConfiguration = "mynixos";
+                flakeRef = "(builtins.getFlake (toString /etc/nixos/.))";
+                nixosOpts = "${flakeRef}.nixosConfigurations.${nixosConfiguration}.options";
+              in
+              {
+                nixpkgs.expr = "${flakeRef}.inputs.nixpkgs";
+
+                options = {
+                  nixos.expr = nixosOpts;
+                  home-manager.expr = "${nixosOpts}.home-manager.users.type.getSubOptions []";
+                };
+              };
+          };
+        };
+
+        language = [
+          {
+            name = "c";
+            language-servers = [ "clangd" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.clang}";
+          }
+
+          {
+            name = "cpp";
+            language-servers = [ "clangd" ];
+            auto-format = true;
+          }
+
+          {
+            name = "rust";
+            language-servers = [ "rust-analyzer" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.rustfmt}";
+          }
+
+          {
+            name = "javascript";
+            language-servers = [ "typescript-language-server" ];
+          }
+
+          {
+            name = "typescript";
+            language-servers = [ "typescript-language-server" ];
+          }
+
+          {
+            name = "tsx";
+            language-servers = [ "typescript-language-server" ];
+          }
+
+          {
+            name = "jsx";
+            language-servers = [ "typescript-language-server" ];
+          }
+
+          {
+            name = "python";
+            language-servers = [ "pyright" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.black}";
+            formatter.args = [ "-" ];
+          }
+
+          {
+            name = "bash";
+            language-servers = [ "bash-language-server" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.shfmt}";
+            formatter.args = [
+              "-i"
+              "4"
+            ];
+          }
+
+          {
+            name = "nix";
+            language-servers = [ "nixd" ];
+            auto-format = true;
+            formatter.command = "${lib.getExe pkgs.nixfmt}";
+          }
+        ];
+      };
+    };
+
     spicetify =
       let
         spicePkgs = spicetify.legacyPackages.${pkgs.stdenv.hostPlatform.system};
