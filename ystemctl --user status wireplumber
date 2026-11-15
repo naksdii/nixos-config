@@ -1,0 +1,14 @@
+[0;1;32m●[0m xdg-desktop-portal-gnome.service - Portal service (GNOME implementation)
+     Loaded: loaded (]8;;file://nixos/etc/systemd/user/xdg-desktop-portal-gnome.service\/etc/systemd/user/xdg-desktop-portal-gnome.service]8;;\; linked-runtime; preset: ignored)
+     Active: [0;1;32mactive (running)[0m since Sun 2026-11-15 16:24:05 -03; 15min ago
+ Invocation: 14a138e14741431eaa8e6b9910dbe718
+   Main PID: 2727 (.xdg-desktop-po)
+      Tasks: 5[0;38:5:245m (limit: 18746)[0m
+     Memory: 34.9M (peak: 36M)
+        CPU: 82ms
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/xdg-desktop-portal-gnome.service
+             └─[0;38:5:245m2727 /nix/store/pxhjigmxj5253v1mh6rglgygw29xip63-xdg-desktop-portal-gnome-51.0/libexec/xdg-desktop-portal-gnome[0m
+
+nov 15 16:24:05 nixos systemd[1148]: Starting Portal service (GNOME implementation)...
+nov 15 16:24:05 nixos xdg-desktop-portal-gnome[2727]: Non-compatible display server, exposing settings only.
+nov 15 16:24:05 nixos systemd[1148]: Started Portal service (GNOME implementation).

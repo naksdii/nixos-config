@@ -6,7 +6,7 @@
       gtk3
       glib
       gobject-introspection
-
+	
       # Teclado
       libxkbcommon
 
@@ -40,7 +40,8 @@
       hyfetch
       helix
       vscode
-      vivaldi
+ appimage-run      
+vivaldi
       rustc
       cargo
       git
