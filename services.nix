@@ -1,12 +1,15 @@
 { config, pkgs, ... }:
 {
+
   xdg.portal = {
     enable = true;
     wlr.enable = false;
-    extraPortals = [
-      pkgs.xdg-desktop-portal-gnome
-      pkgs.xdg-desktop-portal-gtk
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-gtk
     ];
+
     config = {
       common.default = [
         "gnome"
@@ -18,8 +21,8 @@
           "gnome"
           "gtk"
         ];
-        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
 
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       };
     };
   };
