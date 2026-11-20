@@ -6,7 +6,7 @@
       gtk3
       glib
       gobject-introspection
-	
+      vulkan-tools	
       # Teclado
       libxkbcommon
 
