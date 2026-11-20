@@ -49,6 +49,7 @@
 
     };
     niri.enable = true;
+    gamescope.enable = true;
     ydotool.enable = true;
     zsh = {
       enable = true;
