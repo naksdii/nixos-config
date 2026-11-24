@@ -77,7 +77,7 @@
 
   services = {
     snap.enable = true;
-
+    ratbagd.enable = true;
     pipewire = {
       enable = true;
       alsa = {
