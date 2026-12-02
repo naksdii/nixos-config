@@ -3,26 +3,18 @@
 
   xdg.portal = {
     enable = true;
-    wlr.enable = false;
-
     extraPortals = with pkgs; [
       xdg-desktop-portal-gnome
       xdg-desktop-portal-gtk
     ];
 
     config = {
-      common.default = [
-        "gnome"
-        "gtk"
-      ];
-
       niri = {
         default = [
           "gnome"
           "gtk"
         ];
-
-        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
       };
     };
   };
@@ -44,10 +36,7 @@
 
   programs = {
     xwayland.enable = true;
-    nix-ld = {
-      enable = true;
-
-    };
+    nix-ld.enable = true;
     niri.enable = true;
     gamescope.enable = true;
     ydotool.enable = true;
@@ -78,6 +67,9 @@
   services = {
     snap.enable = true;
     ratbagd.enable = true;
+    flatpak.enable = true;
+    pulseaudio.enable = false;
+
     pipewire = {
       enable = true;
       alsa = {
@@ -86,16 +78,16 @@
       };
       pulse.enable = true;
     };
+
     greetd = {
       enable = true;
       settings = {
         default_session = {
           command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'niri-session'";
-          user = "naksdii"; # Substitua pelo seu usuário, caso necessário
+          user = "naksdii";
         };
       };
     };
-    flatpak.enable = true;
     xserver.xkb = {
       layout = "br";
       variant = "";
@@ -103,7 +95,6 @@
   };
 
   hardware = {
-    pulseaudio.enable = false;
     graphics = {
       enable = true;
       enable32Bit = true;
