@@ -23,10 +23,8 @@ in
       cowsay
       easyeffects
       mpv
-      rofi
       helix
       tmux
-      kdePackages.dolphin
       jdk21
       cargo
       grim
@@ -47,12 +45,11 @@ in
       shfmt
       clang-tools
       prettier
+      nnn
     ];
   };
   programs = {
     home-manager.enable = true;
-
-    
 
     spicetify =
       let

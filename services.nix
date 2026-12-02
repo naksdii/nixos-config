@@ -38,11 +38,9 @@
     xwayland.enable = true;
     nix-ld.enable = true;
     niri.enable = true;
-    gamescope.enable = true;
-    ydotool.enable = true;
     zsh = {
       enable = true;
-      enableSyntaxHighlighting = true;
+      syntaxHighlighting.enable = true;
       autosuggestions.enable = true;
       ohMyZsh = {
         enable = true;
